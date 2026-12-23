@@ -17,6 +17,8 @@ const projects: Project[] = projectsData.map((p) => ({
   ...p,
   category: p.category as unknown as ProjectCategory,
   status: p.status as unknown as ProjectStatus,
+  // Cards don't show videos, so keep unreleased ones out of the page data
+  videos: undefined,
 }));
 
 const filterCategories = [

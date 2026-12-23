@@ -18,6 +18,8 @@ export interface ProjectVideo {
   url: string;
   title: string;
   description?: string;
+  /** Planned release (ISO). The video stays hidden until YouTube makes it public. */
+  publishAt?: string;
 }
 
 export interface ProjectFeature {

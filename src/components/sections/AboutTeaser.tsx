@@ -16,7 +16,7 @@ export function AboutTeaser() {
   return (
     <section className="border-border border-b py-16 md:py-24">
       <div className="container mx-auto px-4">
-        <div className="grid gap-10 lg:grid-cols-12 lg:gap-12">
+        <div className="grid gap-10 sm:grid-cols-[180px_1fr] lg:grid-cols-12 lg:gap-12">
           {/* Left: Headshot + Label */}
           <div className="lg:col-span-3">
             <span className="text-accent-lime mb-3 block font-mono text-xs font-bold tracking-widest uppercase">

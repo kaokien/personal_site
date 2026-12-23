@@ -26,7 +26,10 @@ export function Hero() {
       <h1 className="sr-only">Kevin Adu-Poku | Growth Solutions Engineer</h1>
 
       {/* Main Typography Stack */}
-      <div className="relative z-10 my-auto flex flex-col" aria-hidden="true">
+      <div
+        className="relative z-10 my-auto flex flex-col py-12 lg:py-0"
+        aria-hidden="true"
+      >
         <div className="hero-rise font-heading text-foreground text-[clamp(3rem,12vw,13rem)] leading-[0.85] font-bold tracking-tighter uppercase select-none">
           Growth
         </div>
@@ -40,8 +43,8 @@ export function Hero() {
       </div>
 
       {/* Bottom Info & CTA */}
-      <div className="relative z-10 flex flex-col justify-between gap-8 sm:flex-row sm:items-end">
-        <div className="hero-rise max-w-xl">
+      <div className="relative z-10 flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
+        <div className="hero-rise max-w-2xl lg:max-w-xl">
           <p className="text-accent-lime mb-2 font-mono text-xs font-bold tracking-widest uppercase">
             Kevin Adu-Poku
           </p>

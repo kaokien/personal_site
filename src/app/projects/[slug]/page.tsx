@@ -10,7 +10,11 @@ import { YouTubeEmbed } from '@/components/ui/youtube-embed';
 import projectsData from '@/data/projects.json';
 import { Project, ProjectCategory, ProjectStatus } from '@/lib/types';
 import { pageMetadata } from '@/lib/metadata';
-import { getYouTubeId } from '@/lib/utils';
+import { cn, getYouTubeId } from '@/lib/utils';
+import { getReleasedVideos } from '@/lib/videos';
+
+// Recheck every 15 minutes so scheduled videos appear once they are public
+export const revalidate = 900;
 
 // Map JSON data to typed objects
 const projects: Project[] = projectsData.map((p) => ({
@@ -56,6 +60,8 @@ export default async function ProjectDetailPage({ params }: PageProps) {
   if (!project) {
     notFound();
   }
+
+  const videos = await getReleasedVideos(project.videos);
 
   const formatDate = (dateStr: string) => {
     const date = new Date(dateStr);
@@ -237,14 +243,19 @@ export default async function ProjectDetailPage({ params }: PageProps) {
             </div>
           )}
 
-          {project.videos && project.videos.length > 0 && (
+          {videos.length > 0 && (
             <div className="mt-12">
               <h2 className="text-foreground mb-6 text-2xl font-bold">Media</h2>
-              <div className="grid gap-8">
-                {project.videos.map((video, index) => {
+              <div
+                className={cn(
+                  'grid gap-8',
+                  videos.length > 2 && 'sm:grid-cols-2'
+                )}
+              >
+                {videos.map((video) => {
                   const youTubeId = getYouTubeId(video.url);
                   return (
-                    <div key={index} className="space-y-3">
+                    <div key={video.url} className="space-y-3">
                       <h3 className="text-foreground text-lg font-medium">
                         {video.title}
                       </h3>

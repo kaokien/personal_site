@@ -584,7 +584,7 @@
     "id": "15",
     "title": "Sankenden: Thousand Demon Rack",
     "slug": "sankenden",
-    "description": "An original 2D anime series made with AI video tools. A powerlifter exorcist carries 1,001 sealed demons on his back, with a dog who comes when he calls. Two episodes are out.",
+    "description": "An original 2D anime series made with AI video tools. A powerlifter exorcist carries 1,001 sealed demons on his back, with a dog who comes when he calls. Season one is planned as six episodes, released on YouTube as each one is finished.",
     "longDescription": "I write, direct, and edit Sankenden, an original anime series with Japanese voices and English subtitles. The footage is generated with Kling 4.5, and everything around it is planned like a traditional production.\n\nHow each episode is made:\n• Story & Storyboards: A series bible and scene-by-scene boards set the plot, camera rules, and continuity before anything is generated.\n• Character Consistency: Design sheets and reference frames keep faces, outfits, and injuries matched from shot to shot.\n• Directed Generation: Every scene has its own prompt covering staging, performance, camera, and sound, and new takes pick up from the last frame of the scene before.\n• Edit & Grade: Python and FFmpeg scripts assemble the takes, titles, and subtitles, then handle color and final checks.\n• Score: An original AI-generated soundtrack blends shamisen and koto with boom-bap drums, cued to the picture.\n\nI also designed and built the series website, where visitors can scrub through each episode and jump to any scene. Season one is planned as six episodes.",
     "category": "video",
     "status": "in_progress",
@@ -598,8 +598,8 @@
     ],
     "features": [
       {
-        "title": "Two Episodes Released",
-        "detail": "15 minutes of finished animation on YouTube"
+        "title": "Six-Episode Season",
+        "detail": "Released on YouTube as each episode is finished"
       },
       {
         "title": "Original World & Cast",
@@ -631,6 +631,18 @@
         "title": "Episode 2: The Frozen Vault",
         "url": "https://www.youtube.com/watch?v=xe-hJRBih9E",
         "description": "7 minutes. Japanese voices with English subtitles."
+      },
+      {
+        "title": "Episode 3: The Old Gym",
+        "url": "https://www.youtube.com/watch?v=iEtvZ_wgrUw",
+        "description": "6 minutes. Japanese voices with English subtitles.",
+        "publishAt": "2026-12-27T20:00:00Z"
+      },
+      {
+        "title": "Episode 4: Crimson Petals on Wet Stone",
+        "url": "https://www.youtube.com/watch?v=WfXXNRxW3EM",
+        "description": "6 minutes. Japanese voices with English subtitles.",
+        "publishAt": "2027-01-04T22:00:00Z"
       }
     ],
     "liveUrl": "https://sweet-shape-4d2e.kevvysupreme.workers.dev/",
@@ -686,6 +698,56 @@
     "featured": true,
     "order": 8,
     "startDate": "2026-12-20",
-    "year": "2026"
+    "year": "2026",
+    "videos": [
+      {
+        "title": "Episode 1: Musashi vs Achilles",
+        "url": "https://www.youtube.com/watch?v=g2g8U22xri4",
+        "description": "8 minutes. Can skill beat a body blades can't cut?",
+        "publishAt": "2026-12-26T20:00:00Z"
+      },
+      {
+        "title": "Episode 2: Thor vs Sun Wukong",
+        "url": "https://www.youtube.com/watch?v=tLACUKd9uJM",
+        "description": "10 minutes. Can Thor kill someone who's immortal five times over?",
+        "publishAt": "2026-12-29T22:00:00Z"
+      },
+      {
+        "title": "Episode 3: Susanoo vs Poseidon",
+        "url": "https://www.youtube.com/watch?v=3gATyzQUJps",
+        "description": "10 minutes. Can Susanoo beat Poseidon in his own sea?",
+        "publishAt": "2027-01-01T20:00:00Z"
+      },
+      {
+        "title": "Episode 4: Tomoe Gozen vs Joan of Arc",
+        "url": "https://www.youtube.com/watch?v=5ctGNxarTEU",
+        "description": "9 minutes. Can a samurai cut through Joan of Arc's armor?",
+        "publishAt": "2027-01-03T20:00:00Z"
+      },
+      {
+        "title": "Episode 5: Dracula vs King Arthur",
+        "url": "https://www.youtube.com/watch?v=laE2gmGPrbw",
+        "description": "12 minutes. Can Dracula beat a king who never bleeds?",
+        "publishAt": "2027-01-06T22:00:00Z"
+      },
+      {
+        "title": "Episode 6: Zeus vs Odin",
+        "url": "https://www.youtube.com/watch?v=UEyQNOW60C0",
+        "description": "13 minutes. Can Odin kill a god who cannot die?",
+        "publishAt": "2027-01-09T20:00:00Z"
+      },
+      {
+        "title": "Episode 7: Leonidas vs Lü Bu",
+        "url": "https://www.youtube.com/watch?v=2ONiPbG_HRg",
+        "description": "9 minutes. Can Leonidas stop Lü Bu without his 300?",
+        "publishAt": "2027-01-12T22:00:00Z"
+      },
+      {
+        "title": "Episode 8: Zhurong vs Gonggong",
+        "url": "https://www.youtube.com/watch?v=ZS-xxdfoNzI",
+        "description": "10 minutes. The season finale. Can the god of fire beat the god of the flood?",
+        "publishAt": "2027-01-16T20:00:00Z"
+      }
+    ]
   }
 ]
