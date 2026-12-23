@@ -11,11 +11,6 @@ interface FeaturedProjectsProps {
 }
 
 export function FeaturedProjects({ projects }: FeaturedProjectsProps) {
-  const featuredProjects = projects
-    .filter((p) => p.featured)
-    .sort((a, b) => a.order - b.order)
-    .slice(0, 4);
-
   return (
     <section className="py-20">
       <div className="container mx-auto px-4">
@@ -43,7 +38,7 @@ export function FeaturedProjects({ projects }: FeaturedProjectsProps) {
         </motion.div>
 
         <div className="mt-10 grid gap-6 sm:grid-cols-2">
-          {featuredProjects.map((project, index) => (
+          {projects.map((project, index) => (
             <ProjectCard key={project.id} project={project} index={index} />
           ))}
         </div>

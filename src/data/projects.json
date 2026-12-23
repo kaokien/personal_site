@@ -163,7 +163,7 @@
     "images": ["/images/projects/plate-wiki-thumb.png"],
     "liveUrl": "https://plate-wiki.vercel.app/",
     "featured": true,
-    "order": 4,
+    "order": 5,
     "startDate": "2026-06-01",
     "year": "2026"
   },
@@ -205,7 +205,7 @@
     "images": ["/images/projects/sachis-booty-builder-thumb.png"],
     "liveUrl": "https://sachi-program.vercel.app/",
     "featured": true,
-    "order": 5,
+    "order": 6,
     "startDate": "2026-05-01",
     "year": "2026"
   },
@@ -242,7 +242,7 @@
     "images": ["/images/projects/jwplayer-nbc-epg-thumb.jpg"],
     "liveUrl": "https://workarounds-56e060.gitlab.io/jwplayer-nbc-epg.html",
     "featured": true,
-    "order": 6,
+    "order": 9,
     "startDate": "2026-04-01",
     "year": "2026"
   },
@@ -279,7 +279,7 @@
     "images": ["/images/projects/nebula-thumb.jpg"],
     "liveUrl": "https://workarounds-56e060.gitlab.io/nebula.html",
     "featured": true,
-    "order": 7,
+    "order": 10,
     "startDate": "2026-04-10",
     "year": "2026"
   },
@@ -315,7 +315,7 @@
     "images": ["/images/projects/jwplayer-capabilities-demo-thumb.jpg"],
     "liveUrl": "https://workarounds-56e060.gitlab.io/jwplayer-capabilities-demo.html",
     "featured": true,
-    "order": 8,
+    "order": 11,
     "startDate": "2026-04-12",
     "year": "2026"
   },
@@ -352,7 +352,7 @@
     "images": ["/images/projects/npr-firefox-149-workaround-thumb.jpg"],
     "liveUrl": "https://workarounds-56e060.gitlab.io/npr_firefox_149_workaround.html",
     "featured": true,
-    "order": 9,
+    "order": 12,
     "startDate": "2026-04-15",
     "year": "2026"
   },
@@ -389,7 +389,7 @@
     "images": ["/images/projects/jwplayer-extended-ad-thumb.jpg"],
     "liveUrl": "https://workarounds-56e060.gitlab.io/jwplayer-extended-ad.html",
     "featured": true,
-    "order": 10,
+    "order": 13,
     "startDate": "2026-04-18",
     "year": "2026"
   },
@@ -428,7 +428,7 @@
     ],
     "thumbnailUrl": "/images/projects/enterprise-video-thumb.png",
     "featured": true,
-    "order": 11,
+    "order": 14,
     "startDate": "2021-12-01",
     "year": "2021"
   },
@@ -468,7 +468,7 @@
     "thumbnailUrl": "/images/projects/players-club-thumb.png",
     "liveUrl": "https://discord.gg/coachjoshofficial",
     "featured": true,
-    "order": 12,
+    "order": 15,
     "startDate": "2024-01-01",
     "year": "2024"
   },
@@ -520,9 +520,172 @@
     ],
     "liveUrl": "#",
     "featured": true,
-    "order": 13,
+    "order": 16,
     "startDate": "2016-01-01",
     "endDate": "2017-12-31",
     "year": "2016-2017"
+  },
+  {
+    "id": "14",
+    "title": "Coach Josh Content Studio",
+    "slug": "coach-josh-content",
+    "description": "Video production and social content for @coachjoshofficial, a boxing brand with 150M+ views. Long-form YouTube edits, vertical reels, and thumbnails, produced with a custom code-driven editing pipeline.",
+    "longDescription": "Built the editing pipeline and content packages behind Coach Josh's YouTube and short-form video. Graphics, captions, and technique overlays are generated from code, so a new edit starts from a working system instead of a blank timeline.\n\nWhat I produce:\n• Long-Form YouTube: Edited and packaged a 12-minute beginner boxing gear guide with chapters, on-screen graphics, titles, and a description written for search.\n• Vertical Reels: Cut lessons into short 9:16 reels, each with its own opening hook, captions, and posting copy for Instagram, TikTok, and YouTube Shorts.\n• Thumbnails: Designed three thumbnail options per long-form video, each built around a different angle for YouTube's Test & Compare.\n\nHow the pipeline works:\n• Transcription: Whisper produces word-level timestamps that drive cuts, captions, and graphics.\n• Motion Graphics: Remotion and React render fighter cards, quizzes, chapter banners, and technique callouts.\n• Pose Tracking: Computer vision follows the body so overlays stay locked to a fist, hip, or foot as it moves.\n• Audio Mastering: FFmpeg masters every final cut to YouTube's -14 LUFS loudness target.",
+    "category": "video",
+    "status": "in_progress",
+    "tags": [
+      "Video Editing",
+      "Remotion",
+      "Content Strategy",
+      "Computer Vision",
+      "FFmpeg",
+      "YouTube"
+    ],
+    "features": [
+      {
+        "title": "Long-Form YouTube",
+        "detail": "12-minute gear guide edited, packaged, and published"
+      },
+      {
+        "title": "Vertical Reels",
+        "detail": "Hooks, captions, and posting copy for three platforms"
+      },
+      {
+        "title": "Motion-Tracked Coaching",
+        "detail": "Technique overlays that follow the body in frame"
+      },
+      {
+        "title": "Code-Driven Editing",
+        "detail": "Reusable graphics and captions rendered in React"
+      }
+    ],
+    "thumbnailUrl": "/images/projects/coach-josh-content-thumb.webp",
+    "images": [
+      "/images/projects/coach-josh-content-guard.webp",
+      "/images/projects/coach-josh-content-quiz.webp",
+      "/images/projects/coach-josh-content-gear-a.webp",
+      "/images/projects/coach-josh-content-gear-b.webp"
+    ],
+    "videos": [
+      {
+        "title": "Complete Beginner Boxing Gear Guide",
+        "url": "https://www.youtube.com/watch?v=hLc-W_bRJho",
+        "description": "Full 12-minute edit on the Coach Josh Official YouTube channel."
+      }
+    ],
+    "liveUrl": "https://www.youtube.com/@coachjoshofficial",
+    "liveLabel": "Visit YouTube Channel",
+    "featured": true,
+    "order": 4,
+    "startDate": "2026-12-02",
+    "year": "2026"
+  },
+  {
+    "id": "15",
+    "title": "Sankenden: Thousand Demon Rack",
+    "slug": "sankenden",
+    "description": "An original 2D anime series made with AI video tools. A powerlifter exorcist carries 1,001 sealed demons on his back, with a dog who comes when he calls. Two episodes are out.",
+    "longDescription": "I write, direct, and edit Sankenden, an original anime series with Japanese voices and English subtitles. The footage is generated with Kling 4.5, and everything around it is planned like a traditional production.\n\nHow each episode is made:\n• Story & Storyboards: A series bible and scene-by-scene boards set the plot, camera rules, and continuity before anything is generated.\n• Character Consistency: Design sheets and reference frames keep faces, outfits, and injuries matched from shot to shot.\n• Directed Generation: Every scene has its own prompt covering staging, performance, camera, and sound, and new takes pick up from the last frame of the scene before.\n• Edit & Grade: Python and FFmpeg scripts assemble the takes, titles, and subtitles, then handle color and final checks.\n• Score: An original AI-generated soundtrack blends shamisen and koto with boom-bap drums, cued to the picture.\n\nI also designed and built the series website, where visitors can scrub through each episode and jump to any scene. Season one is planned as six episodes.",
+    "category": "video",
+    "status": "in_progress",
+    "tags": [
+      "AI Animation",
+      "Kling 4.5",
+      "Directing",
+      "Storyboarding",
+      "Video Editing",
+      "Sound Design"
+    ],
+    "features": [
+      {
+        "title": "Two Episodes Released",
+        "detail": "15 minutes of finished animation on YouTube"
+      },
+      {
+        "title": "Original World & Cast",
+        "detail": "Series bible, character sheets, and storyboards"
+      },
+      {
+        "title": "Scripted Post-Production",
+        "detail": "Python and FFmpeg tools for assembly and grading"
+      },
+      {
+        "title": "Series Website",
+        "detail": "Interactive episode guide with scene-by-scene navigation"
+      }
+    ],
+    "thumbnailUrl": "/images/projects/sankenden-thumb.webp",
+    "images": [
+      "/images/projects/sankenden-ace.webp",
+      "/images/projects/sankenden-potter.webp",
+      "/images/projects/sankenden-bridge.webp",
+      "/images/projects/sankenden-dawn.webp"
+    ],
+    "videos": [
+      {
+        "title": "Episode 1: The Porcelain Kiln",
+        "url": "https://www.youtube.com/watch?v=htsbOj7ksMY",
+        "description": "8 minutes. Japanese voices with English subtitles."
+      },
+      {
+        "title": "Episode 2: The Frozen Vault",
+        "url": "https://www.youtube.com/watch?v=xe-hJRBih9E",
+        "description": "7 minutes. Japanese voices with English subtitles."
+      }
+    ],
+    "liveUrl": "https://sweet-shape-4d2e.kevvysupreme.workers.dev/",
+    "liveLabel": "View Series Site",
+    "featured": true,
+    "order": 7,
+    "startDate": "2026-12-19",
+    "year": "2026"
+  },
+  {
+    "id": "16",
+    "title": "Myth & Steel",
+    "slug": "myth-and-steel",
+    "description": "An animated versus series that puts fighters from history and mythology head to head, using primary sources to decide who wins. Season one is eight episodes, from Musashi vs Achilles to Zhurong vs Gonggong.",
+    "longDescription": "I created and produce Myth & Steel, a series that mixes researched documentary with full animated fights. Season one runs on YouTube from December 26, 2026 to January 16, 2027.\n\nHow each episode is made:\n• Research: Every matchup starts from primary texts such as the Iliad, the Prose Edda, and Journey to the West. The sources set the rules of the fight and the score each fighter gets.\n• Animation: Fights are generated with Kling 4.5 from storyboards and character sheets, then cut, graded, and upscaled.\n• Motion Graphics: A custom WebGL renderer draws the maps, timelines, and stat comparisons, timed to the narration word by word.\n• Look: Each episode takes its style from its fighters' own cultures, such as ink painting against hammered bronze, or carved runestone against shadow puppets.\n• Voice & Sound: Narration uses an AI clone of my own voice, with AI-generated music and combat sound placed frame by frame.\n• Release: Python scripts upload and schedule the episodes and Shorts through the YouTube API.\n\nI also designed and built the series website, with episode dossiers, character sheets, a searchable source library, and a playable arena where visitors can fight as any character.",
+    "category": "video",
+    "status": "in_progress",
+    "tags": [
+      "AI Animation",
+      "Motion Graphics",
+      "WebGL",
+      "Research & Writing",
+      "Kling 4.5",
+      "YouTube"
+    ],
+    "features": [
+      {
+        "title": "Eight-Episode Season",
+        "detail": "79 minutes of finished video, plus 18 Shorts"
+      },
+      {
+        "title": "65 Cited Sources",
+        "detail": "Rules and scores drawn from primary texts"
+      },
+      {
+        "title": "Custom Render Engine",
+        "detail": "Word-synced motion graphics written in code"
+      },
+      {
+        "title": "Interactive Website",
+        "detail": "Episode dossiers, 16 character sheets, and a playable arena"
+      }
+    ],
+    "thumbnailUrl": "/images/projects/myth-and-steel-thumb.webp",
+    "images": [
+      "/images/projects/myth-and-steel-musashi-achilles.webp",
+      "/images/projects/myth-and-steel-thor-wukong.webp",
+      "/images/projects/myth-and-steel-dracula-arthur.webp",
+      "/images/projects/myth-and-steel-zeus-odin.webp"
+    ],
+    "liveUrl": "https://broken-sun-f432.kevvysupreme.workers.dev/",
+    "liveLabel": "View Series Site",
+    "featured": true,
+    "order": 8,
+    "startDate": "2026-12-20",
+    "year": "2026"
   }
 ]

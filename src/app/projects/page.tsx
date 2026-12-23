@@ -1,14 +1,16 @@
-import { Metadata } from 'next';
 import { BaseLayout } from '@/components/layouts';
 import projectsData from '@/data/projects.json';
 import { Project, ProjectCategory, ProjectStatus } from '@/lib/types';
 import { ProjectsFilter } from './ProjectsFilter';
+import { projectCategoryLabels } from '@/lib/constants';
+import { pageMetadata } from '@/lib/metadata';
 
-export const metadata: Metadata = {
-  title: 'Projects | Kevin Adu-Poku',
+export const metadata = pageMetadata({
+  title: 'Projects',
   description:
-    'A collection of web applications, enterprise video solutions, community platforms, and creative projects by Kevin Adu-Poku.',
-};
+    'A collection of web applications, enterprise video solutions, video production, animation, community platforms, and creative projects by Kevin Adu-Poku.',
+  path: '/projects',
+});
 
 // Map JSON data to typed objects
 const projects: Project[] = projectsData.map((p) => ({
@@ -17,11 +19,19 @@ const projects: Project[] = projectsData.map((p) => ({
   status: p.status as unknown as ProjectStatus,
 }));
 
+const filterCategories = [
+  ProjectCategory.WEB_APP,
+  ProjectCategory.VIDEO,
+  ProjectCategory.DESIGN,
+  ProjectCategory.ART_CULTURE,
+];
+
 const categories = [
   { value: 'all', label: 'All Projects' },
-  { value: 'web_app', label: 'Web Apps' },
-  { value: 'design', label: 'Community' },
-  { value: 'art_culture', label: 'Art & Culture' },
+  ...filterCategories.map((value) => ({
+    value,
+    label: projectCategoryLabels[value],
+  })),
 ];
 
 export default function ProjectsPage() {
@@ -35,8 +45,8 @@ export default function ProjectsPage() {
               Projects
             </h1>
             <p className="text-muted-foreground mx-auto mt-4 max-w-2xl text-lg">
-              A collection of my work spanning web applications, mobile apps,
-              and open-source contributions.
+              A collection of my work spanning web applications, video
+              production, animation, and community projects.
             </p>
           </div>
 

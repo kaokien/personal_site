@@ -1,4 +1,13 @@
-import { SiteConfig } from '@/lib/types';
+import { ProjectCategory, SiteConfig } from '@/lib/types';
+
+export const projectCategoryLabels: Record<ProjectCategory, string> = {
+  [ProjectCategory.WEB_APP]: 'Web Apps',
+  [ProjectCategory.MOBILE_APP]: 'Mobile Apps',
+  [ProjectCategory.VIDEO]: 'Video & Animation',
+  [ProjectCategory.DESIGN]: 'Community',
+  [ProjectCategory.OPEN_SOURCE]: 'Open Source',
+  [ProjectCategory.ART_CULTURE]: 'Art & Culture',
+};
 
 export const siteConfig: SiteConfig = {
   name: 'Kevin Adu-Poku',

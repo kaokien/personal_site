@@ -1,14 +1,15 @@
-import { Metadata } from 'next';
 import { BaseLayout } from '@/components/layouts';
-import { ExperienceTimeline } from '@/components/sections';
+import { ExperienceTimeline } from '@/components/sections/ExperienceTimeline';
 import experienceData from '@/data/experience.json';
 import { Experience, ExperienceType } from '@/lib/types';
+import { pageMetadata } from '@/lib/metadata';
 
-export const metadata: Metadata = {
-  title: 'About | Kevin Adu-Poku',
+export const metadata = pageMetadata({
+  title: 'About',
   description:
     'Learn more about Kevin Adu-Poku, a Growth Solutions Engineer specializing in video technology, platform optimization, and driving measurable revenue.',
-};
+  path: '/about',
+});
 
 // Map JSON data to typed objects
 const experiences: Experience[] = experienceData.map((e) => ({

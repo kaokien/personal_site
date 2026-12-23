@@ -63,7 +63,7 @@
   --secondary: oklch(0 0 0 / 5%);
   --secondary-foreground: oklch(0.145 0 0);
   --muted: oklch(0 0 0 / 5%);
-  --muted-foreground: oklch(0 0 0 / 50%);
+  --muted-foreground: oklch(0 0 0 / 62%);
   --accent: oklch(0 0 0 / 5%);
   --accent-foreground: oklch(0.145 0 0);
   --destructive: oklch(0.55 0.22 29);
@@ -130,6 +130,35 @@
 
   body {
     @apply bg-background text-foreground;
+  }
+}
+
+/* Hero entrance: movement only, so the text is readable from the first paint */
+@keyframes hero-rise {
+  from {
+    transform: translateY(24px);
+  }
+}
+
+@keyframes hero-line {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+.hero-rise {
+  animation: hero-rise 0.8s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+
+.hero-line {
+  transform-origin: left;
+  animation: hero-line 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.2s backwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-rise,
+  .hero-line {
+    animation: none;
   }
 }
 

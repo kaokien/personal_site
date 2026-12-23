@@ -1,12 +1,9 @@
-'use client';
-
+import type { Metadata } from 'next';
 import { BaseLayout } from '@/components/layouts';
-import {
-  Hero,
-  AboutTeaser,
-  ServicesTeaser,
-  FeaturedProjects,
-} from '@/components/sections';
+import { Hero } from '@/components/sections/Hero';
+import { AboutTeaser } from '@/components/sections/AboutTeaser';
+import { ServicesTeaser } from '@/components/sections/ServicesTeaser';
+import { FeaturedProjects } from '@/components/sections/FeaturedProjects';
 import projectsData from '@/data/projects.json';
 import { Project, ProjectCategory, ProjectStatus } from '@/lib/types';
 
@@ -16,6 +13,16 @@ const projects: Project[] = projectsData.map((p) => ({
   category: p.category as unknown as ProjectCategory,
   status: p.status as unknown as ProjectStatus,
 }));
+
+const featuredProjects = projects
+  .filter((p) => p.featured)
+  .sort((a, b) => a.order - b.order)
+  .slice(0, 4);
+
+export const metadata: Metadata = {
+  alternates: { canonical: '/' },
+};
+
 const jwpClients = [
   'Forbes',
   'NBCU',
@@ -46,14 +53,14 @@ export default function HomePage() {
       <div className="dark:border-border border-b border-black/10 py-6">
         <div className="container mx-auto px-4">
           {/* JW Player Clients */}
-          <p className="dark:text-muted-foreground/60 mb-4 text-center font-mono text-[10px] tracking-[0.3em] text-black/20 uppercase">
+          <p className="text-muted-foreground mb-4 text-center font-mono text-[10px] tracking-[0.3em] uppercase">
             Clients Engineered For @ JW Player
           </p>
           <div className="flex flex-wrap items-center justify-center gap-x-12 gap-y-3">
             {jwpClients.map((name) => (
               <span
                 key={name}
-                className="font-heading dark:hover:text-muted-foreground text-lg font-bold tracking-widest text-black/15 uppercase transition-colors hover:text-black/40 dark:text-white/15"
+                className="font-heading text-foreground/70 hover:text-foreground text-lg font-bold tracking-widest uppercase transition-colors"
               >
                 {name}
               </span>
@@ -64,14 +71,14 @@ export default function HomePage() {
           <div className="dark:bg-muted/30 mx-auto my-5 h-px w-32 bg-black/5" />
 
           {/* Previous Companies */}
-          <p className="mb-3 text-center font-mono text-[10px] tracking-[0.3em] text-black/15 uppercase dark:text-white/15">
+          <p className="text-muted-foreground mb-3 text-center font-mono text-[10px] tracking-[0.3em] uppercase">
             Previously At
           </p>
           <div className="flex flex-wrap items-center justify-center gap-x-12 gap-y-3">
             {previousCompanies.map((name) => (
               <span
                 key={name}
-                className="font-heading dark:hover:text-muted-foreground text-sm font-bold tracking-widest text-black/10 uppercase transition-colors hover:text-black/30 dark:text-white/10"
+                className="font-heading text-foreground/70 hover:text-foreground text-sm font-bold tracking-widest uppercase transition-colors"
               >
                 {name}
               </span>
@@ -82,7 +89,7 @@ export default function HomePage() {
 
       <AboutTeaser />
       <ServicesTeaser />
-      <FeaturedProjects projects={projects} />
+      <FeaturedProjects projects={featuredProjects} />
     </BaseLayout>
   );
 }

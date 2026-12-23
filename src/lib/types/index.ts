@@ -11,6 +11,7 @@ export enum ProjectCategory {
   DESIGN = 'design',
   OPEN_SOURCE = 'open_source',
   ART_CULTURE = 'art_culture',
+  VIDEO = 'video',
 }
 
 export interface ProjectVideo {
@@ -37,6 +38,7 @@ export interface Project {
   images?: string[];
   videos?: ProjectVideo[];
   liveUrl?: string;
+  liveLabel?: string;
   githubUrl?: string;
   featured: boolean;
   order: number;

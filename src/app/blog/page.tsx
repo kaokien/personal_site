@@ -1,15 +1,16 @@
-import { Metadata } from 'next';
 import Link from 'next/link';
 import { BaseLayout } from '@/components/layouts';
-import { BlogPostCard } from '@/components/sections';
+import { BlogPostCard } from '@/components/sections/BlogPostCard';
 import { Button } from '@/components/ui/button';
 import { getBlogPosts } from '@/lib/blog';
+import { pageMetadata } from '@/lib/metadata';
 
-export const metadata: Metadata = {
-  title: 'Blog | Kevin Adu-Poku',
+export const metadata = pageMetadata({
+  title: 'Blog',
   description:
     'Thoughts, tutorials, and insights on software development, technology, and building digital products.',
-};
+  path: '/blog',
+});
 
 // Revalidate every hour
 export const revalidate = 3600;

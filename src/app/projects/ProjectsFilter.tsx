@@ -2,7 +2,7 @@
 
 import { useState, useMemo } from 'react';
 import { motion } from 'framer-motion';
-import { ProjectCard } from '@/components/sections';
+import { ProjectCard } from '@/components/sections/ProjectCard';
 import { Button } from '@/components/ui/button';
 import { Project } from '@/lib/types';
 
@@ -23,12 +23,7 @@ export function ProjectsFilter({ projects, categories }: ProjectsFilterProps) {
   return (
     <>
       {/* Category Filter */}
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.5, delay: 0.1 }}
-        className="mt-10 flex flex-wrap justify-center gap-2"
-      >
+      <div className="mt-10 flex flex-wrap justify-center gap-2">
         {categories.map((category) => (
           <Button
             key={category.value}
@@ -40,12 +35,18 @@ export function ProjectsFilter({ projects, categories }: ProjectsFilterProps) {
             {category.label}
           </Button>
         ))}
-      </motion.div>
+      </div>
 
       {/* Projects Grid */}
+      <h2 className="sr-only">Project list</h2>
       <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {filteredProjects.map((project, index) => (
-          <ProjectCard key={project.id} project={project} index={index} />
+          <ProjectCard
+            key={project.id}
+            project={project}
+            index={index}
+            priority={index < 3}
+          />
         ))}
       </div>
 

@@ -73,12 +73,12 @@ export function ServicesTeaser() {
                   </h3>
                 </div>
                 <p className="text-muted-foreground col-span-1 text-sm leading-relaxed sm:text-base md:col-span-7">
-                  <span className="text-muted-foreground/70 font-serif italic">
+                  <span className="text-muted-foreground font-serif italic">
                     {service.tag}.
                   </span>{' '}
                   {service.description}
                 </p>
-                <span className="text-muted-foreground/40 hidden font-mono text-[10px] tracking-wider uppercase md:col-span-1 md:block md:self-center md:text-right">
+                <span className="text-muted-foreground hidden font-mono text-[10px] tracking-wider uppercase md:col-span-1 md:block md:self-center md:text-right">
                   02.{String.fromCharCode(97 + i)}
                 </span>
               </div>

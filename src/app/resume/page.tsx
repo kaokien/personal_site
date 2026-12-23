@@ -1,4 +1,3 @@
-import { Metadata } from 'next';
 import Link from 'next/link';
 import { BaseLayout } from '@/components/layouts';
 import { Button } from '@/components/ui/button';
@@ -6,12 +5,14 @@ import { Badge } from '@/components/ui/badge';
 import experienceData from '@/data/experience.json';
 import skillsData from '@/data/skills.json';
 import { siteConfig } from '@/lib/constants';
+import { pageMetadata } from '@/lib/metadata';
 
-export const metadata: Metadata = {
-  title: 'Resume | Kevin Adu-Poku',
+export const metadata = pageMetadata({
+  title: 'Resume',
   description:
     'Technical Specification: Kevin Adu-Poku - Growth Solutions Engineer',
-};
+  path: '/resume',
+});
 
 export default function ResumePage() {
   const formatDate = (dateStr: string) => {

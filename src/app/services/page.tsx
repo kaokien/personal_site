@@ -1,13 +1,14 @@
-import { Metadata } from 'next';
 import { BaseLayout } from '@/components/layouts';
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
+import { pageMetadata } from '@/lib/metadata';
 
-export const metadata: Metadata = {
-  title: 'Services | Kevin Adu-Poku',
+export const metadata = pageMetadata({
+  title: 'Services',
   description:
     'Growth solutions engineering: automated client acquisition funnels, direct-to-consumer digital course platforms, and enterprise video playback architecture.',
-};
+  path: '/services',
+});
 
 export default function ServicesPage() {
   return (

@@ -2,7 +2,8 @@ import type { Metadata } from 'next';
 import { siteConfig } from '@/lib/constants';
 
 export const metadata: Metadata = {
-  title: 'Kevin Adu-Poku | Growth Systems for Fitness Creators',
+  title: { absolute: 'Kevin Adu-Poku | Growth Systems for Fitness Creators' },
+  alternates: { canonical: '/links' },
   description:
     'I build digital products for fitness creators and online coaches. See my work, apply to scale your brand.',
   openGraph: {
@@ -12,12 +13,14 @@ export const metadata: Metadata = {
     url: `${siteConfig.url}/links`,
     siteName: siteConfig.name,
     type: 'website',
+    images: ['/og-image.png'],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Kevin Adu-Poku | Growth Systems for Fitness Creators',
     description:
       'I build websites, courses, and growth systems for creators. Scale your brand with me.',
+    images: ['/og-image.png'],
   },
 };
 

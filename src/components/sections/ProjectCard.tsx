@@ -5,21 +5,28 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { Badge } from '@/components/ui/badge';
 
+import { projectCategoryLabels } from '@/lib/constants';
 import { Project } from '@/lib/types';
 import { ArrowUpRight } from 'lucide-react';
 
 interface ProjectCardProps {
   project: Project;
   index?: number;
+  /** Set for cards visible on load: shows them at once and loads the image early. */
+  priority?: boolean;
 }
 
-export function ProjectCard({ project, index = 0 }: ProjectCardProps) {
+export function ProjectCard({
+  project,
+  index = 0,
+  priority = false,
+}: ProjectCardProps) {
   return (
     <motion.div
-      initial={{ opacity: 0, y: 20 }}
+      initial={priority ? false : { opacity: 0, y: 20 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
-      transition={{ duration: 0.5, delay: index * 0.1 }}
+      transition={{ duration: 0.5, delay: (index % 3) * 0.1 }}
       className="group"
     >
       <Link href={`/projects/${project.slug}`} className="block">
@@ -29,6 +36,8 @@ export function ProjectCard({ project, index = 0 }: ProjectCardProps) {
               src={project.thumbnailUrl}
               alt={project.title}
               fill
+              sizes="(min-width: 1024px) 66vw, 100vw"
+              priority={priority}
               className="object-cover grayscale transition-transform duration-700 ease-[cubic-bezier(0.19,1,0.22,1)] group-hover:scale-110 group-hover:grayscale-0"
             />
           ) : (
@@ -67,7 +76,7 @@ export function ProjectCard({ project, index = 0 }: ProjectCardProps) {
               {project.title}
             </h3>
             <span className="text-muted-foreground shrink-0 font-mono text-[10px] tracking-widest uppercase">
-              {project.category || 'CASE STUDY'}
+              {projectCategoryLabels[project.category]}
             </span>
           </div>
 

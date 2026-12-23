@@ -1,13 +1,14 @@
-import { Metadata } from 'next';
 import { BaseLayout } from '@/components/layouts';
-import { ContactForm } from '@/components/sections';
+import { ContactForm } from '@/components/sections/ContactForm';
 import { siteConfig } from '@/lib/constants';
+import { pageMetadata } from '@/lib/metadata';
 
-export const metadata: Metadata = {
-  title: 'Contact | Kevin Adu-Poku',
+export const metadata = pageMetadata({
+  title: 'Contact',
   description:
     'Tell me about your project or platform. I reply within one business day directly to establish fit, scope, and timeline.',
-};
+  path: '/contact',
+});
 
 export default function ContactPage() {
   return (

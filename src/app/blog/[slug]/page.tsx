@@ -6,6 +6,7 @@ import { BaseLayout } from '@/components/layouts';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { getBlogPostBySlug, getAllPostSlugs } from '@/lib/blog';
+import { pageMetadata } from '@/lib/metadata';
 import { ArrowLeft, Calendar, Clock } from 'lucide-react';
 
 interface BlogPostPageProps {
@@ -29,20 +30,24 @@ export async function generateMetadata({
 
   if (!post) {
     return {
-      title: 'Post Not Found | Kevin Adupoku',
+      title: 'Post Not Found',
     };
   }
 
-  return {
-    title: `${post.title} | Kevin Adupoku`,
+  const metadata = pageMetadata({
+    title: post.title,
     description: post.description || post.content.slice(0, 160),
+    path: `/blog/${post.slug}`,
+    image: post.coverImage,
+  });
+
+  return {
+    ...metadata,
     openGraph: {
-      title: post.title,
-      description: post.description || post.content.slice(0, 160),
+      ...metadata.openGraph,
       type: 'article',
       publishedTime: post.publishedAt,
       modifiedTime: post.updatedAt,
-      images: post.coverImage ? [post.coverImage] : undefined,
     },
   };
 }

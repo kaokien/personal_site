@@ -95,10 +95,7 @@ export function ContactForm() {
             htmlFor="subject"
             className="dark:text-muted-foreground mb-1.5 block font-mono text-xs font-medium tracking-wider text-black/50 uppercase"
           >
-            Subject{' '}
-            <span className="dark:text-muted-foreground/60 text-black/20">
-              (optional)
-            </span>
+            Subject <span>(optional)</span>
           </label>
           <Input
             id="subject"

@@ -6,8 +6,11 @@ import { BaseLayout } from '@/components/layouts';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { VideoPlayer } from '@/components/ui/video-player';
+import { YouTubeEmbed } from '@/components/ui/youtube-embed';
 import projectsData from '@/data/projects.json';
 import { Project, ProjectCategory, ProjectStatus } from '@/lib/types';
+import { pageMetadata } from '@/lib/metadata';
+import { getYouTubeId } from '@/lib/utils';
 
 // Map JSON data to typed objects
 const projects: Project[] = projectsData.map((p) => ({
@@ -34,14 +37,16 @@ export async function generateMetadata({
 
   if (!project) {
     return {
-      title: 'Project Not Found | Kevin Adu-Poku',
+      title: 'Project Not Found',
     };
   }
 
-  return {
-    title: `${project.title} | Kevin Adu-Poku`,
+  return pageMetadata({
+    title: project.title,
     description: project.description,
-  };
+    path: `/projects/${project.slug}`,
+    image: project.thumbnailUrl,
+  });
 }
 
 export default async function ProjectDetailPage({ params }: PageProps) {
@@ -129,7 +134,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
                     target="_blank"
                     rel="noopener noreferrer"
                   >
-                    View Live Site
+                    {project.liveLabel ?? 'View Live Site'}
                     <svg
                       className="ml-2 h-4 w-4"
                       fill="none"
@@ -179,6 +184,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
                   src={project.thumbnailUrl}
                   alt={project.title}
                   fill
+                  sizes="(min-width: 1536px) 1504px, 100vw"
                   className="object-cover"
                   priority
                 />
@@ -235,19 +241,26 @@ export default async function ProjectDetailPage({ params }: PageProps) {
             <div className="mt-12">
               <h2 className="text-foreground mb-6 text-2xl font-bold">Media</h2>
               <div className="grid gap-8">
-                {project.videos.map((video, index) => (
-                  <div key={index} className="space-y-3">
-                    <h3 className="text-foreground text-lg font-medium">
-                      {video.title}
-                    </h3>
-                    <VideoPlayer url={video.url} />
-                    {video.description && (
-                      <p className="text-muted-foreground max-w-2xl font-mono text-xs">
-                        {video.description}
-                      </p>
-                    )}
-                  </div>
-                ))}
+                {project.videos.map((video, index) => {
+                  const youTubeId = getYouTubeId(video.url);
+                  return (
+                    <div key={index} className="space-y-3">
+                      <h3 className="text-foreground text-lg font-medium">
+                        {video.title}
+                      </h3>
+                      {youTubeId ? (
+                        <YouTubeEmbed videoId={youTubeId} title={video.title} />
+                      ) : (
+                        <VideoPlayer url={video.url} />
+                      )}
+                      {video.description && (
+                        <p className="text-muted-foreground max-w-2xl font-mono text-xs">
+                          {video.description}
+                        </p>
+                      )}
+                    </div>
+                  );
+                })}
               </div>
             </div>
           )}
@@ -269,6 +282,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
                         src={image}
                         alt={`${project.title} screenshot ${index + 1}`}
                         fill
+                        sizes="(min-width: 640px) 50vw, 100vw"
                         className="object-cover"
                       />
                     </div>
